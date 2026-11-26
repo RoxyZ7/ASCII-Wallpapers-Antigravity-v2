@@ -27,12 +27,38 @@ Live, animated backgrounds for the [Antigravity](https://antigravity.google) des
 
 ## Requirements
 
-- Linux, macOS, or Windows, with Antigravity installed in a default location (`/opt/Antigravity` or `/usr/share/antigravity` on Linux, `/Applications/Antigravity.app` on macOS, `%LOCALAPPDATA%\Programs\antigravity` or `%ProgramFiles%\Antigravity` on Windows), or pointed to with `ANTIGRAVITY_APP_PATH`.
-- [Node.js](https://nodejs.org) 18 or newer.
+- Linux, macOS, or Windows, with Antigravity installed in a default location (`/opt/Antigravity` or `/usr/share/antigravity` on Linux, `/Applications/Antigravity.app` on macOS, `%LOCALAPPDATA%\Programs\antigravity` or `%ProgramFiles%\Antigravity` on Windows), or selected via the GUI installer's **Browse…** button (or `ANTIGRAVITY_APP_PATH` in the CLI).
+- **GUI Installer**: no dependencies required (Node.js is bundled inside the installer app).
+- **CLI Installer (optional)**: [Node.js](https://nodejs.org) 18 or newer.
 
 Versions **2.29.0** and **2.28.2** were inspected by hand. Other versions are checked automatically before anything is changed (see [Safety checks](#safety-checks)), and the installer refuses any build that fails them.
 
 ## Install
+
+### Option 1: GUI Installer (Recommended)
+
+Download the standalone GUI installer for your OS from the [Releases](https://github.com/erlttt0/antigravity-ascii-wallpapers/releases) page (or the latest **Build GUI Installers** workflow run under **Actions**):
+
+- **macOS**: `ASCII-Wallpapers-Installer-*-macOS-arm64.dmg` (Apple Silicon) or `x64.dmg` (Intel).
+  - Open the `.dmg`, drag **ASCII Wallpapers Installer** to Applications (or run it directly).
+  - *First launch on macOS (unsigned app)*: right-click the app → **Open** → **Open** (or run `xattr -cr "/Applications/ASCII Wallpapers Installer.app"` in Terminal).
+- **Windows**: `ASCII-Wallpapers-Installer-*-Windows-x64-nsis.exe` (installer) or `portable.exe`.
+- **Linux**: `ASCII-Wallpapers-Installer-*-Linux-x64.AppImage` (make executable with `chmod +x`) or `.deb`.
+
+Inside the GUI installer:
+1. It automatically detects your Antigravity installation (or click **Browse…** to pick a custom path).
+2. If Antigravity is open, click **Quit App** (or close it manually).
+3. Click **Install Wallpapers** (if Antigravity is in a protected folder like `/Applications` or `/opt`, the OS will prompt for your administrator password).
+4. Click **Launch Antigravity** and open **Themes**.
+
+To build or run the GUI installer locally from source:
+```bash
+cd installer
+npm install
+npm start
+```
+
+### Option 2: Command-line install (advanced)
 
 1. Download this repository (**Code → Download ZIP**) and extract it.
 2. Close Antigravity completely.
@@ -66,32 +92,23 @@ To check that the archive rebuild works without changing anything, run `node man
 
 ## After an Antigravity update
 
-Updates replace the app archive, which removes the wallpapers. Close Antigravity and run the install command again:
-
-```powershell
-node .\manage-wallpapers.cjs install
-```
+Updates replace the app archive, which removes the wallpapers. Close Antigravity and open the GUI installer to click **Reinstall Wallpapers** (or run `node manage-wallpapers.cjs install` again).
 
 The installer detects the new build, runs the safety checks, and keeps the old build's backup next to the new one as `app.asar.ascii-wallpapers.backup.<old version>-<timestamp>`. You can delete that file once the new version works.
 
 ## Uninstall
 
-Close Antigravity, then run:
+Open the GUI installer, close Antigravity, and click **Uninstall**.
 
-**Linux:**
+Or via the command line (close Antigravity first):
+
+**Linux / macOS:**
 ```bash
 node manage-wallpapers.cjs restore
 # or
 node manage-wallpapers.cjs uninstall
 ```
-*(If installed in `/opt` or system directories requiring root privileges, prefix with `sudo`)*
-
-**macOS:**
-```bash
-node manage-wallpapers.cjs restore
-# or
-node manage-wallpapers.cjs uninstall
-```
+*(Prefix with `sudo` if installed in a system directory requiring root privileges)*
 
 **Windows:**
 ```powershell

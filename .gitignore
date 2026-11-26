@@ -1,0 +1,9 @@
+# Installer build outputs and dependencies
+installer/node_modules/
+installer/dist/
+installer/payload/
+installer/build/
+
+# OS files
+.DS_Store
+Thumbs.db
