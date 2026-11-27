@@ -71,7 +71,17 @@
     {id:'crab-ink',name:'Crab Ink',light:false,sky:'#06070c',floor:'#140b0a',beam:'#421d16',chrome:'#090b12',panel:'#110d0c',card:'#201514',fg:'#f6ece8',muted:'#b89d96',border:'#452c26',accent:'#cc5234',ink:'#f6ece8',glyph:'#2e1e1b'},
     {id:'crab-paper',name:'Crab Paper',light:true,sky:'#f6f3ec',floor:'#efe6dc',beam:'#e8d0c4',chrome:'#ede9df',panel:'#faf8f3',card:'#f4ece4',fg:'#1b1f30',muted:'#685a56',border:'#d6c6bc',accent:'#b44024',ink:'#1b1f30',glyph:'#c8c2b4'},
     {id:'shark-ink',name:'Shark Ink',light:false,sky:'#000000',floor:'#080b10',beam:'#122436',chrome:'#06080c',panel:'#0a0c12',card:'#121620',fg:'#e6eeff',muted:'#9aa0ad',border:'#242d3d',accent:'#6ee6ff',ink:'#e6eeff',glyph:'#1b1d24'},
-    {id:'shark-paper',name:'Shark Paper',light:true,sky:'#f7f6f3',floor:'#eceae4',beam:'#d8d5cc',chrome:'#efede7',panel:'#faf9f6',card:'#f2f0ea',fg:'#232323',muted:'#5c5c5c',border:'#cfccc4',accent:'#232323',ink:'#232323',glyph:'#c8c5bc'}
+    {id:'shark-paper',name:'Shark Paper',light:true,sky:'#f7f6f3',floor:'#eceae4',beam:'#d8d5cc',chrome:'#efede7',panel:'#faf9f6',card:'#f2f0ea',fg:'#232323',muted:'#5c5c5c',border:'#cfccc4',accent:'#232323',ink:'#232323',glyph:'#c8c5bc'},
+    {id:'koi-sakura-ink',name:'Koi Sakura Ink',light:false,sky:'#06070c',floor:'#140b12',beam:'#381b2e',chrome:'#090b12',panel:'#0e0b12',card:'#1a1220',fg:'#f7ebf2',muted:'#b59aa8',border:'#3d2838',accent:'#f4acc2',ink:'#f7ebf2',glyph:'#261a24'},
+    {id:'koi-sakura-paper',name:'Koi Sakura Paper',light:true,sky:'#f6f3ec',floor:'#f2e6ea',beam:'#ebd0db',chrome:'#ede9df',panel:'#faf8f3',card:'#f5edf0',fg:'#1b1f30',muted:'#665660',border:'#d6c4cc',accent:'#c64872',ink:'#1b1f30',glyph:'#c8c2b4'},
+    {id:'manta-ink',name:'Manta Ink',light:false,sky:'#06070c',floor:'#07101c',beam:'#123254',chrome:'#090b12',panel:'#0a0f18',card:'#101b2c',fg:'#e8f4ff',muted:'#8ca8c4',border:'#203854',accent:'#5cceff',ink:'#e8f4ff',glyph:'#182638'},
+    {id:'manta-paper',name:'Manta Paper',light:true,sky:'#f6f3ec',floor:'#e6ecf2',beam:'#cbd8e6',chrome:'#ede9df',panel:'#faf8f3',card:'#eef2f5',fg:'#1b1f30',muted:'#546070',border:'#c2ccd6',accent:'#2a547c',ink:'#1b1f30',glyph:'#c8c2b4'},
+    {id:'whale-ink',name:'Whale Ink',light:false,sky:'#06070c',floor:'#080e1a',beam:'#182c4c',chrome:'#090b12',panel:'#0a0e16',card:'#121a28',fg:'#eaf2ff',muted:'#94a4c0',border:'#263652',accent:'#80c6ff',ink:'#eaf2ff',glyph:'#1a2436'},
+    {id:'whale-paper',name:'Whale Paper',light:true,sky:'#f6f3ec',floor:'#e8ecf0',beam:'#cfd6e0',chrome:'#ede9df',panel:'#faf8f3',card:'#eff2f4',fg:'#1b1f30',muted:'#565e6c',border:'#c4cad4',accent:'#344a66',ink:'#1b1f30',glyph:'#c8c2b4'},
+    {id:'lotus-ink',name:'Lotus Pond Ink',light:false,sky:'#06070c',floor:'#0a140c',beam:'#1c3e20',chrome:'#090b12',panel:'#0b120c',card:'#122014',fg:'#eef7ea',muted:'#98b494',border:'#28442a',accent:'#9ef276',ink:'#eef7ea',glyph:'#1d2e1e'},
+    {id:'lotus-paper',name:'Lotus Pond Paper',light:true,sky:'#f6f3ec',floor:'#e8efe2',beam:'#cfe2c4',chrome:'#ede9df',panel:'#faf8f3',card:'#eff4ea',fg:'#1b1f30',muted:'#566452',border:'#c4d0bc',accent:'#408434',ink:'#1b1f30',glyph:'#c8c2b4'},
+    {id:'crow-ink',name:'Crow Ink',light:false,sky:'#06070c',floor:'#0d0e14',beam:'#242838',chrome:'#090b12',panel:'#0c0d12',card:'#161822',fg:'#eef0f6',muted:'#969cb0',border:'#2e3242',accent:'#949eb6',ink:'#eef0f6',glyph:'#20232e'},
+    {id:'crow-paper',name:'Crow Paper',light:true,sky:'#f6f3ec',floor:'#eae8e2',beam:'#d4d0c6',chrome:'#ede9df',panel:'#faf8f3',card:'#f0eee8',fg:'#1b1f30',muted:'#5c5e66',border:'#cac6bc',accent:'#343842',ink:'#1b1f30',glyph:'#c8c2b4'}
   ];
   const native=typeof electron_1!=='undefined'?{
     get:()=>electron_1.ipcRenderer.invoke('ascii-wallpapers:get'),

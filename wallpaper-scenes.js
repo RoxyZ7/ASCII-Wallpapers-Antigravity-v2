@@ -1159,7 +1159,8 @@ const drawAsciiScene = (() => {
       const NODES = 14, PELLET_LIFE = 14;
       const WHITE = [244, 240, 230], RED = [222, 66, 40], BLACK = [34, 34, 40], GOLD = [238, 182, 64], ORANGE = [236, 124, 44], FIN = [236, 226, 214];
       const FOOD = [232, 178, 104], EYE = [14, 12, 16], GLINT = [255, 252, 246];
-      const VARIETIES = ['kohaku', 'sanke', 'showa', 'ogon', 'chagoi'];
+      const ASAGI_BLUE = [108, 148, 182], SAKURA_PINK = [244, 172, 194], HI_ORANGE = [242, 92, 36];
+      const VARIETIES = ['kohaku', 'sanke', 'showa', 'ogon', 'chagoi', 'asagi', 'hiutsuri', 'sakuraogon', 'tancho'];
       const DEFAULTS = { ...SHARED_TUNING, fog: 0.64, density: 1.6, speed: 1.5, spread: 0, sway: 0, farthest: 0.33, farBias: 1.3, grip: 2.65, separation: 780, trail: 4, trailFade: 0.4, shimmer: 0.35, sparkle: 0.08, meander: 0.4, foodRange: 220, tailBeat: 1 };
       const halfWidth = (s) => s < 0.12 ? 0.1 * Math.pow(Math.sin(((s / 0.12) * Math.PI) / 2), 0.6) : s < 0.35 ? 0.1 + 0.016 * Math.sin(((s - 0.12) / 0.23) * (Math.PI / 2)) : s < 0.82 ? 0.116 - 0.088 * smoothstep(0.35, 0.82, s) : 0.028 + ((s - 0.82) / 0.18) * 0.1;
       const blotch = (s, a, seed) => Math.sin(s * 11 + seed) * Math.cos(a * 22 + seed * 1.3) + 0.6 * Math.sin(s * 23 + a * 15 + seed * 2.1) + 0.35 * Math.sin(s * 5 - seed * 0.7);
@@ -1210,16 +1211,27 @@ const drawAsciiScene = (() => {
             return setInk(out, fin[0], fin[1], fin[2], INK_GLASS, s > 0.9 ? '/\\' : '=');
           }
           const patch = blotch(s, a, seed) > 0.25, across = aa / w;
-          switch (variety) {
-            case 'kohaku': return patch && s < 0.8 ? setInk(out, RED[0], RED[1], RED[2]) : setInk(out, white[0], white[1], white[2]);
+          const scaleShade = 1 + 0.08 * Math.sin(s * 68 + a * 44) * (1 - 0.3 * across);
+          switch (VARIETIES[f.id % VARIETIES.length]) {
+            case 'kohaku': return patch && s < 0.8 ? setInk(out, RED[0] * scaleShade, RED[1] * scaleShade, RED[2]) : setInk(out, white[0] * scaleShade, white[1] * scaleShade, white[2]);
             case 'sanke':
-              if (hash3(Math.round(s * 30), Math.round(a * 60), f.id) > 0.9 && s > 0.15) return setInk(out, BLACK[0], BLACK[1], BLACK[2], INK_DARK);
-              return patch && s < 0.8 ? setInk(out, RED[0], RED[1], RED[2]) : setInk(out, white[0], white[1], white[2]);
+              if (hash3(Math.round(s * 30), Math.round(a * 60), f.id) > 0.88 && s > 0.15) return setInk(out, BLACK[0], BLACK[1], BLACK[2], INK_DARK);
+              return patch && s < 0.8 ? setInk(out, RED[0] * scaleShade, RED[1] * scaleShade, RED[2]) : setInk(out, white[0] * scaleShade, white[1] * scaleShade, white[2]);
             case 'showa':
-              if (blotch(s, a, seed + 4) > 0.55) return setInk(out, white[0], white[1], white[2]);
-              return patch ? setInk(out, RED[0], RED[1], RED[2]) : setInk(out, BLACK[0], BLACK[1], BLACK[2], INK_DARK, '%#');
-            case 'ogon': return setInk(out, GOLD[0], GOLD[1], GOLD[2], INK_SHIMMER);
-            default: return setInk(out, ORANGE[0] * (1 - 0.15 * across), ORANGE[1] * (1 - 0.15 * across), ORANGE[2], INK_SHIMMER);
+              if (blotch(s, a, seed + 4) > 0.52) return setInk(out, white[0] * scaleShade, white[1] * scaleShade, white[2]);
+              return patch ? setInk(out, RED[0] * scaleShade, RED[1] * scaleShade, RED[2]) : setInk(out, BLACK[0], BLACK[1], BLACK[2], INK_DARK, '%#');
+            case 'ogon': return setInk(out, GOLD[0] * scaleShade, GOLD[1] * scaleShade, GOLD[2] * scaleShade, INK_SHIMMER);
+            case 'asagi':
+              if (across > 0.72 && s > 0.15 && s < 0.78) return setInk(out, RED[0], RED[1], RED[2], INK_SCALE);
+              return setInk(out, ASAGI_BLUE[0] * scaleShade, ASAGI_BLUE[1] * scaleShade, ASAGI_BLUE[2] * scaleShade, INK_SHIMMER, '.:~');
+            case 'hiutsuri':
+              return blotch(s, a, seed + 2.5) > 0.15 ? setInk(out, HI_ORANGE[0] * scaleShade, HI_ORANGE[1] * scaleShade, HI_ORANGE[2], INK_SCALE) : setInk(out, BLACK[0], BLACK[1], BLACK[2], INK_DARK, '%#');
+            case 'sakuraogon':
+              return blotch(s, a, seed + 7) > 0.2 ? setInk(out, SAKURA_PINK[0] * scaleShade, SAKURA_PINK[1] * scaleShade, SAKURA_PINK[2], INK_SHIMMER) : setInk(out, white[0] * scaleShade, white[1] * scaleShade, white[2], INK_SHIMMER);
+            case 'tancho':
+              if (s > 0.05 && s < 0.19 && aa < w * 0.65) return setInk(out, RED[0], RED[1], RED[2], INK_SCALE);
+              return setInk(out, white[0] * scaleShade, white[1] * scaleShade, white[2], INK_SHIMMER);
+            default: return setInk(out, ORANGE[0] * (1 - 0.15 * across) * scaleShade, ORANGE[1] * (1 - 0.15 * across) * scaleShade, ORANGE[2], INK_SHIMMER);
           }
         });
         const across = halfWidth(0.09) * 0.55 * L;
@@ -1773,7 +1785,138 @@ const drawAsciiScene = (() => {
       };
     })();
 
-    const ANIMALS = { koi, butterfly: butterflies, jellyfish, dragonfly: dragonflies, frog: frogs, crane: cranes, crab: crabs };
+    const koiSakura = {
+      ...koi,
+      trail: { dark: [244, 172, 194], light: [198, 72, 114] },
+      drawAll(fl, pen) {
+        koi.drawAll(fl, pen);
+        const t = pen.t, count = Math.max(8, Math.round((fl.width * fl.height) / 48000));
+        const pCol = pen.theme === 'light' ? [214, 88, 128] : [255, 192, 214];
+        const glyphs = ['*', '.', ',', '~'];
+        for (let i = 0; i < count; i++) {
+          const px = ((hash3(i, 1, 9) * fl.width + t * (16 + (i % 5) * 3) + Math.sin(t * 0.9 + i) * 24) % fl.width + fl.width) % fl.width;
+          const py = ((hash3(i, 2, 9) * fl.height + t * (10 + (i % 3) * 4)) % fl.height + fl.height) % fl.height;
+          pen.dot(px, py, glyphs[i % glyphs.length], pCol, 0.72 + (i % 3) * 0.1);
+        }
+      }
+    };
+    const manta = {
+      defaults: { ...SHARED_TUNING, fog: 0.6, density: 0.9, speed: 1.25, spread: 0.1, sway: 0.25, farthest: 0.35, farBias: 1.2, grip: 2.2, separation: 900, trail: 5.5, trailFade: 0.35, shimmer: 0.45, sparkle: 0.12, meander: 0.35 },
+      trail: { dark: [92, 206, 255], light: [42, 84, 124] },
+      nodes: 12,
+      span: [130, 210],
+      create(base) { return { ...base, span: rand(130, 210) }; },
+      update(c, fl, dt) {
+        c.phase += dt * 2.2;
+        const speed = fl.tuning.speed * 42;
+        c.heading += Math.sin(fl.time * 0.4 + c.id * 1.9) * 0.45 * dt;
+        c.x += Math.cos(c.heading) * speed * dt;
+        c.y += Math.sin(c.heading) * speed * dt;
+        const pad = c.span * 0.9;
+        if (c.x < -pad) c.x = fl.width + pad; if (c.x > fl.width + pad) c.x = -pad;
+        if (c.y < -pad) c.y = fl.height + pad; if (c.y > fl.height + pad) c.y = -pad;
+        if (c.nodes && c.nodes.length >= 2) {
+          c.nodes[0] = c.x; c.nodes[1] = c.y;
+          const seg = (c.span * 0.85) / 11;
+          for (let i = 1; i < 12; i++) {
+            const dx = c.nodes[i * 2] - c.nodes[(i - 1) * 2], dy = c.nodes[i * 2 + 1] - c.nodes[(i - 1) * 2 + 1];
+            const d = Math.hypot(dx, dy) || 1;
+            c.nodes[i * 2] = c.nodes[(i - 1) * 2] + (dx / d) * seg;
+            c.nodes[i * 2 + 1] = c.nodes[(i - 1) * 2 + 1] + (dy / d) * seg;
+          }
+        }
+      },
+      draw(c, pen) {
+        const out = pen.ink, t = pen.t, flap = Math.sin(c.phase);
+        const body = pen.theme === 'light' ? [48, 58, 72] : [36, 48, 74];
+        const rim = pen.theme === 'light' ? [196, 204, 214] : [132, 216, 255];
+        const spot = pen.theme === 'light' ? [220, 224, 230] : [224, 246, 255];
+        pen.shape(c, 0.72, (u, v) => {
+          const av = Math.abs(v);
+          const wingSpan = 0.56 * (1 - 0.14 * flap * av);
+          if (u > -0.35 && u < 0.32) {
+            const halfW = u > 0 ? (0.32 - u) * 1.45 : (u + 0.35) * 1.55;
+            if (av > Math.min(wingSpan, halfW)) return false;
+            if (av > Math.min(wingSpan, halfW) - 0.045) return setInk(out, rim[0], rim[1], rim[2], INK_SHIMMER, '~.');
+            if (av < 0.14 && Math.sin(u * 26 + t * 2) > 0.65) return setInk(out, spot[0], spot[1], spot[2], INK_GLOW, 'o.');
+            return setInk(out, body[0], body[1], body[2], INK_SHIMMER);
+          }
+          if (u <= -0.35 && u > -0.68 && av < 0.025) return setInk(out, rim[0], rim[1], rim[2], INK_DARK, '-');
+          return false;
+        });
+        pen.shed(c.x, c.y, 0.35);
+      }
+    };
+    const whale = {
+      defaults: { ...SHARED_TUNING, fog: 0.62, density: 0.65, speed: 0.9, spread: 0.05, sway: 0.15, farthest: 0.38, farBias: 1.1, grip: 2.0, separation: 1100, trail: 4.5, trailFade: 0.3, shimmer: 0.35, sparkle: 0.1, meander: 0.25 },
+      trail: { dark: [128, 198, 255], light: [52, 74, 102] },
+      nodes: 14,
+      span: [180, 270],
+      create(base) { return { ...base, span: rand(180, 270) }; },
+      update(c, fl, dt) {
+        c.phase += dt * 1.4;
+        const speed = fl.tuning.speed * 32;
+        c.heading += Math.sin(fl.time * 0.25 + c.id * 2.1) * 0.22 * dt;
+        c.x += Math.cos(c.heading) * speed * dt;
+        c.y += Math.sin(c.heading) * speed * dt;
+        const pad = c.span * 0.95;
+        if (c.x < -pad) c.x = fl.width + pad; if (c.x > fl.width + pad) c.x = -pad;
+        if (c.y < -pad) c.y = fl.height + pad; if (c.y > fl.height + pad) c.y = -pad;
+      },
+      draw(c, pen) {
+        const out = pen.ink, t = pen.t;
+        const back = pen.theme === 'light' ? [52, 62, 78] : [42, 62, 96];
+        const belly = pen.theme === 'light' ? [182, 192, 204] : [168, 206, 242];
+        pen.shape(c, 0.78, (u, v) => {
+          const av = Math.abs(v + 0.03 * Math.sin(c.phase - u * 4));
+          if (u > 0.12 && u < 0.38 && av < 0.42 && av > 0.12 && Math.abs(u - 0.25 + av * 0.25) < 0.06) {
+            return setInk(out, belly[0], belly[1], belly[2], INK_GLASS, '/\\');
+          }
+          const w = u > 0.35 ? 0.14 * Math.sqrt(Math.max(0, 1 - ((u - 0.35) / 0.15) ** 2))
+            : u > -0.35 ? 0.14 - 0.09 * ((0.35 - u) / 0.7)
+            : u > -0.58 ? 0.05 + ((-0.35 - u) / 0.23) * 0.18 : 0;
+          if (u < -0.58 || u > 0.5 || av > w) return false;
+          if (u > 0.05 && Math.sin(v * 70) > 0.55) return setInk(out, belly[0], belly[1], belly[2], INK_SHIMMER, '=');
+          if (hash3(Math.round(u * 40), Math.round(v * 40), c.id) > 0.93) return setInk(out, belly[0], belly[1], belly[2], INK_SPOT, 'o');
+          return setInk(out, back[0], back[1], back[2], INK_SHIMMER);
+        });
+        pen.shed(c.x, c.y, 0.25);
+      }
+    };
+    const lotus = {
+      ...frogs,
+      trail: { dark: [158, 242, 118], light: [64, 132, 52] },
+      drawAll(fl, pen) {
+        if (frogs.drawAll) frogs.drawAll(fl, pen);
+        else for (const c of fl.creatures) frogs.draw(c, pen, fl);
+        const t = pen.t, count = Math.max(10, Math.round((fl.width * fl.height) / 42000));
+        const glowCol = pen.theme === 'light' ? [124, 168, 42] : [214, 244, 132];
+        for (let i = 0; i < count; i++) {
+          const px = ((hash3(i, 3, 5) * fl.width + Math.sin(t * 0.6 + i * 1.7) * 45) % fl.width + fl.width) % fl.width;
+          const py = ((hash3(i, 7, 5) * fl.height + Math.cos(t * 0.5 + i * 1.3) * 35) % fl.height + fl.height) % fl.height;
+          if (Math.sin(t * 2.4 + i * 2.1) > -0.2) pen.dot(px, py, i % 2 === 0 ? '*' : '+', glowCol, 0.85);
+        }
+      }
+    };
+    const crow = {
+      ...cranes,
+      trail: { dark: [148, 158, 182], light: [52, 56, 66] },
+      draw(c, pen) {
+        const out = pen.ink, flap = Math.sin(c.phase * 1.15);
+        const body = pen.theme === 'light' ? [34, 36, 42] : [48, 54, 68];
+        const edge = pen.theme === 'light' ? [82, 86, 98] : [132, 144, 174];
+        pen.shape(c, 0.68, (u, v) => {
+          const av = Math.abs(v);
+          if (av < 0.045 && u > -0.32 && u < 0.32) return setInk(out, body[0], body[1], body[2], INK_DARK, '#%');
+          if (u > -0.08 && u < 0.16 && av < 0.44 * (0.75 + 0.25 * flap)) {
+            const sweep = u + av * 0.35;
+            if (sweep > -0.14 && sweep < 0.14) return setInk(out, av > 0.34 ? edge[0] : body[0], av > 0.34 ? edge[1] : body[1], av > 0.34 ? edge[2] : body[2], INK_DARK, av > 0.34 ? '/\\' : '%');
+          }
+          return false;
+        });
+      }
+    };
+    const ANIMALS = { koi, 'koi-sakura': koiSakura, butterfly: butterflies, jellyfish, dragonfly: dragonflies, frog: frogs, crane: cranes, crab: crabs, manta, whale, lotus, crow };
 
     class Flock {
       constructor(animal, tuning, fixedCount) {

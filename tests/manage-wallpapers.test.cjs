@@ -753,7 +753,7 @@ function createUiHarness(initialHidden = false, opts = {}) {
   assert(batch1 >= 1 && batch1 <= 6, `First rAF preview batch must draw at most 6 stale cards (got ${batch1})`);
 
   // Drain all remaining preview batches (allThemes.length total -> 1 sync + queued batches)
-  for (let k = 0; k < 12; k++) ui.flushRaf(116);
+  for (let k = 0; k < 16; k++) ui.flushRaf(116);
   assert.strictEqual(ui.drawCalls.filter(c => c.w === 160).length + initPreviewDraws, allThemes.length, 'All preview cards must finish across rAF batches');
 
   // Search filter hiding/showing already-stamped cards must NOT redraw them
@@ -778,7 +778,7 @@ function createUiHarness(initialHidden = false, opts = {}) {
   ui.drawCalls.length = 0;
   glyphSel.value = 'blocks';
   glyphSel.dispatchEvent({ type: 'change' });
-  for (let k = 0; k < 12; k++) ui.flushRaf(116);
+  for (let k = 0; k < 16; k++) ui.flushRaf(116);
   assert.strictEqual(ui.drawCalls.filter(c => c.w === 160).length, allThemes.length, 'Cancelling mid-queue and switching glyphs must re-stamp all cards cleanly');
   const canvases = sr.querySelectorAll('.choice canvas');
   assert(canvases.length === allThemes.length && canvases.every(c => c.dataset.previewKey === 'blocks'), 'All preview canvases must carry final blocks previewKey');
@@ -812,7 +812,7 @@ function createUiHarness(initialHidden = false, opts = {}) {
   assert.strictEqual(ui.drawCalls.filter(c => c.w === 160).length, 0, 'Hidden window must cancel queued preview rAF batches');
   ui.document.hidden = false;
   ui.fireDoc('visibilitychange');
-  for (let k = 0; k < 12; k++) ui.flushRaf(116);
+  for (let k = 0; k < 16; k++) ui.flushRaf(116);
   assert.strictEqual(ui.drawCalls.filter(c => c.w === 160).length, allThemes.length - 1, 'Returning to visible must resume only remaining unstamped preview cards');
 }
 
@@ -1090,7 +1090,7 @@ async function runTrack2AsyncTests() {
     search.value = 'sakura';
     search.dispatchEvent({ type: 'input' });
     trigger.dispatchEvent({ type: 'click' });
-    assert.strictEqual(sr.activeElement, sr.querySelector('[data-theme="sakura"]'), 'Opening filtered panel when active theme is hidden must focus first visible card');
+    assert.strictEqual(sr.activeElement, sr.querySelector('.choice:not([hidden])'), 'Opening filtered panel when active theme is hidden must focus first visible card');
     trigger.dispatchEvent({ type: 'click' });
     search.value = 'zzzznonexistent';
     search.dispatchEvent({ type: 'input' });
