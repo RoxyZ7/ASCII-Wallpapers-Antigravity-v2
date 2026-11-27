@@ -2139,7 +2139,7 @@ const drawAsciiScene = (() => {
   // fx: optional {energy, pulse} in 0..1. energy brightens the character field while agents run; pulse drives a
   // ripple that spreads out from the composer when an agent finishes.
 "use strict";
-var SharkMod = (() => {
+const sharkScene = (() => {
   var __defProp = Object.defineProperty;
   var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
   var __getOwnPropNames = Object.getOwnPropertyNames;
