@@ -1801,12 +1801,12 @@ const drawAsciiScene = (() => {
       }
     };
     const manta = {
-      defaults: { ...SHARED_TUNING, fog: 0.6, density: 0.9, speed: 1.25, spread: 0.1, sway: 0.25, farthest: 0.35, farBias: 1.2, grip: 2.2, separation: 900, trail: 5.5, trailFade: 0.35, shimmer: 0.45, sparkle: 0.12, meander: 0.35 },
+      defaults: { ...SHARED_TUNING, fog: 0.6, density: 1.4, size: 1.35, speed: 1.25, spread: 0.1, sway: 0.25, farthest: 0.35, farBias: 1.2, grip: 2.2, separation: 900, trail: 5.5, trailFade: 0.35, shimmer: 0.45, sparkle: 0.12, meander: 0.35 },
       trail: { dark: [92, 206, 255], light: [42, 84, 124] },
-      nodes: 12,
-      span: [130, 210],
-      create(base) { return { ...base, span: rand(130, 210) }; },
+      create(base, fl) { return { ...base, phase: rand(0, Math.PI * 2), span: rand(140, 220), x: rand(0, fl.width || 800), y: rand(0, fl.height || 600), heading: rand(0, Math.PI * 2) }; },
       update(c, fl, dt) {
+        if (!Number.isFinite(c.x) || !Number.isFinite(c.y)) { c.x = rand(0, fl.width); c.y = rand(0, fl.height); }
+        if (!Number.isFinite(c.heading)) c.heading = rand(0, Math.PI * 2);
         c.phase += dt * 2.2;
         const speed = fl.tuning.speed * 42;
         c.heading += Math.sin(fl.time * 0.4 + c.id * 1.9) * 0.45 * dt;
@@ -1815,18 +1815,9 @@ const drawAsciiScene = (() => {
         const pad = c.span * 0.9;
         if (c.x < -pad) c.x = fl.width + pad; if (c.x > fl.width + pad) c.x = -pad;
         if (c.y < -pad) c.y = fl.height + pad; if (c.y > fl.height + pad) c.y = -pad;
-        if (c.nodes && c.nodes.length >= 2) {
-          c.nodes[0] = c.x; c.nodes[1] = c.y;
-          const seg = (c.span * 0.85) / 11;
-          for (let i = 1; i < 12; i++) {
-            const dx = c.nodes[i * 2] - c.nodes[(i - 1) * 2], dy = c.nodes[i * 2 + 1] - c.nodes[(i - 1) * 2 + 1];
-            const d = Math.hypot(dx, dy) || 1;
-            c.nodes[i * 2] = c.nodes[(i - 1) * 2] + (dx / d) * seg;
-            c.nodes[i * 2 + 1] = c.nodes[(i - 1) * 2 + 1] + (dy / d) * seg;
-          }
-        }
       },
       draw(c, pen) {
+        if (!Number.isFinite(c.span) || c.span < 10) c.span = 160 * (c.depth || 1);
         const out = pen.ink, t = pen.t, flap = Math.sin(c.phase);
         const body = pen.theme === 'light' ? [48, 58, 72] : [36, 48, 74];
         const rim = pen.theme === 'light' ? [196, 204, 214] : [132, 216, 255];
@@ -1848,12 +1839,12 @@ const drawAsciiScene = (() => {
       }
     };
     const whale = {
-      defaults: { ...SHARED_TUNING, fog: 0.62, density: 0.65, speed: 0.9, spread: 0.05, sway: 0.15, farthest: 0.38, farBias: 1.1, grip: 2.0, separation: 1100, trail: 4.5, trailFade: 0.3, shimmer: 0.35, sparkle: 0.1, meander: 0.25 },
+      defaults: { ...SHARED_TUNING, fog: 0.62, density: 1.1, size: 1.6, speed: 0.9, spread: 0.05, sway: 0.15, farthest: 0.38, farBias: 1.1, grip: 2.0, separation: 1100, trail: 4.5, trailFade: 0.3, shimmer: 0.35, sparkle: 0.1, meander: 0.25 },
       trail: { dark: [128, 198, 255], light: [52, 74, 102] },
-      nodes: 14,
-      span: [180, 270],
-      create(base) { return { ...base, span: rand(180, 270) }; },
+      create(base, fl) { return { ...base, phase: rand(0, Math.PI * 2), span: rand(190, 280), x: rand(0, fl.width || 800), y: rand(0, fl.height || 600), heading: rand(0, Math.PI * 2) }; },
       update(c, fl, dt) {
+        if (!Number.isFinite(c.x) || !Number.isFinite(c.y)) { c.x = rand(0, fl.width); c.y = rand(0, fl.height); }
+        if (!Number.isFinite(c.heading)) c.heading = rand(0, Math.PI * 2);
         c.phase += dt * 1.4;
         const speed = fl.tuning.speed * 32;
         c.heading += Math.sin(fl.time * 0.25 + c.id * 2.1) * 0.22 * dt;
@@ -1864,6 +1855,7 @@ const drawAsciiScene = (() => {
         if (c.y < -pad) c.y = fl.height + pad; if (c.y > fl.height + pad) c.y = -pad;
       },
       draw(c, pen) {
+        if (!Number.isFinite(c.span) || c.span < 10) c.span = 220 * (c.depth || 1);
         const out = pen.ink, t = pen.t;
         const back = pen.theme === 'light' ? [52, 62, 78] : [42, 62, 96];
         const belly = pen.theme === 'light' ? [182, 192, 204] : [168, 206, 242];
@@ -2245,7 +2237,8 @@ const drawAsciiScene = (() => {
       let st = states.get(ctx);
       if (!st || st.animalKey !== animalKey) {
         const tuning = { ...animal.defaults, detail };
-        const flock = new Flock(animal, tuning, isPreview ? 3 : undefined);
+        const fixed = isPreview ? 3 : (animalKey === 'manta' ? 5 : animalKey === 'whale' ? 3 : undefined);
+        const flock = new Flock(animal, tuning, fixed);
         const renderer = new AsciiRenderer(tuning);
         renderer.setAnimal(animal, tuning);
         st = { animalKey, animal, tuning, flock, renderer, lastSec: seconds, acc: 0, width: 0, height: 0, dpr: 0, detail, lastPulse: 0 };
