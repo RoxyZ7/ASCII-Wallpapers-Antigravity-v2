@@ -573,7 +573,7 @@
   function schedule(){cancelAnimationFrame(raf);raf=0;last=performance.now();if(alive&&!suspended&&!document.hidden&&!prefs.paused&&prefs.theme!=='off')raf=requestAnimationFrame(tick);}
   function tick(now){
     if(!alive||suspended)return;
-    const minStep=isPocket(prefs.theme)?16:33;
+    const minStep=isPocket(prefs.theme)?4:33;
     if(now-last>=minStep){
       const dt=Math.min((now-last)/1000,.1);last=now;
       // Ease into and out of the working state so a quick tool call never makes the scene lurch.

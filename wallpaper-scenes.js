@@ -2261,12 +2261,9 @@ const drawAsciiScene = (() => {
       st.lastPulse = p;
       let dt = seconds - st.lastSec;
       st.lastSec = seconds;
-      if (dt < 0 || dt > 0.25) dt = 1 / 60;
-      st.acc += dt;
-      let steps = 0;
-      while (st.acc >= 1 / 60 && steps < 4) { st.flock.step(1 / 60); st.acc -= 1 / 60; steps++; }
-      if (steps === 4) st.acc = 0;
-      st.renderer.render(ctx, st.flock, dt || (1 / 60), strength);
+      if (dt <= 0 || dt > 0.1) dt = 1 / 60;
+      st.flock.step(dt);
+      st.renderer.render(ctx, st.flock, dt, strength);
     };
   })();
 
@@ -4296,14 +4293,11 @@ const sharkScene = (() => {
       }
       let dt = seconds - st.lastSec;
       st.lastSec = seconds;
-      if (dt < 0 || dt > 0.25) dt = 1 / 60;
-      st.acc += dt;
-      let steps = 0;
-      while (st.acc >= 1 / 60 && steps < 4) { st.world.step(1 / 60); st.acc -= 1 / 60; steps++; }
-      if (steps === 4) st.acc = 0;
+      if (dt <= 0 || dt > 0.1) dt = 1 / 60;
+      st.world.step(dt);
       ctx.save();
       ctx.globalAlpha = strength;
-      st.renderer.render(st.world, dt || (1 / 60));
+      st.renderer.render(st.world, dt);
       ctx.restore();
     };
   })();
