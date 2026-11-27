@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO_OWNER="erlttt0"
-REPO_NAME="antigravity-ascii-wallpapers"
+REPO_OWNER="RoxyZ7"
+REPO_NAME="ASCII-Wallpapers-Antigravity-v2"
 REF="${ASCII_WALLPAPERS_REF:-main}"
 BASE_URL="https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${REF}"
 

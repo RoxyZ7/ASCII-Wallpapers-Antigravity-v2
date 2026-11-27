@@ -3,10 +3,10 @@
   CLI installer for ASCII Wallpapers for Antigravity (Windows).
 
 .EXAMPLE
-  irm https://raw.githubusercontent.com/erlttt0/antigravity-ascii-wallpapers/main/install.ps1 | iex
+  irm https://raw.githubusercontent.com/RoxyZ7/ASCII-Wallpapers-Antigravity-v2/main/install.ps1 | iex
 
 .EXAMPLE
-  $env:ASCII_WALLPAPERS_ACTION = "uninstall"; irm https://raw.githubusercontent.com/erlttt0/antigravity-ascii-wallpapers/main/install.ps1 | iex
+  $env:ASCII_WALLPAPERS_ACTION = "uninstall"; irm https://raw.githubusercontent.com/RoxyZ7/ASCII-Wallpapers-Antigravity-v2/main/install.ps1 | iex
 
 .EXAMPLE
   .\install.ps1 -Action status
@@ -22,8 +22,8 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-$RepoOwner = 'erlttt0'
-$RepoName = 'antigravity-ascii-wallpapers'
+$RepoOwner = 'RoxyZ7'
+$RepoName = 'ASCII-Wallpapers-Antigravity-v2'
 $BaseUrl = "https://raw.githubusercontent.com/$RepoOwner/$RepoName/$Ref"
 $Files = @(
   'manage-wallpapers.cjs',
