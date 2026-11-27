@@ -69,7 +69,9 @@
     {id:'crane-ink',name:'Crane Ink',light:false,sky:'#06070c',floor:'#0e0f16',beam:'#32242c',chrome:'#090b12',panel:'#0d0e15',card:'#171924',fg:'#eef0f6',muted:'#9da2b4',border:'#323648',accent:'#e25858',ink:'#eef0f6',glyph:'#242836'},
     {id:'crane-paper',name:'Crane Paper',light:true,sky:'#f6f3ec',floor:'#ece8df',beam:'#dfd4d0',chrome:'#ede9df',panel:'#faf8f3',card:'#f2eee4',fg:'#1b1f30',muted:'#5d5f6e',border:'#cfc8bc',accent:'#c82828',ink:'#1b1f30',glyph:'#c8c2b4'},
     {id:'crab-ink',name:'Crab Ink',light:false,sky:'#06070c',floor:'#140b0a',beam:'#421d16',chrome:'#090b12',panel:'#110d0c',card:'#201514',fg:'#f6ece8',muted:'#b89d96',border:'#452c26',accent:'#cc5234',ink:'#f6ece8',glyph:'#2e1e1b'},
-    {id:'crab-paper',name:'Crab Paper',light:true,sky:'#f6f3ec',floor:'#efe6dc',beam:'#e8d0c4',chrome:'#ede9df',panel:'#faf8f3',card:'#f4ece4',fg:'#1b1f30',muted:'#685a56',border:'#d6c6bc',accent:'#b44024',ink:'#1b1f30',glyph:'#c8c2b4'}
+    {id:'crab-paper',name:'Crab Paper',light:true,sky:'#f6f3ec',floor:'#efe6dc',beam:'#e8d0c4',chrome:'#ede9df',panel:'#faf8f3',card:'#f4ece4',fg:'#1b1f30',muted:'#685a56',border:'#d6c6bc',accent:'#b44024',ink:'#1b1f30',glyph:'#c8c2b4'},
+    {id:'shark-ink',name:'Shark Ink',light:false,sky:'#000000',floor:'#080b10',beam:'#122436',chrome:'#06080c',panel:'#0a0c12',card:'#121620',fg:'#e6eeff',muted:'#9aa0ad',border:'#242d3d',accent:'#6ee6ff',ink:'#e6eeff',glyph:'#1b1d24'},
+    {id:'shark-paper',name:'Shark Paper',light:true,sky:'#f7f6f3',floor:'#eceae4',beam:'#d8d5cc',chrome:'#efede7',panel:'#faf9f6',card:'#f2f0ea',fg:'#232323',muted:'#5c5c5c',border:'#cfccc4',accent:'#232323',ink:'#232323',glyph:'#c8c5bc'}
   ];
   const native=typeof electron_1!=='undefined'?{
     get:()=>electron_1.ipcRenderer.invoke('ascii-wallpapers:get'),

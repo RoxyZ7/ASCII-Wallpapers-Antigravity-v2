@@ -1,9 +1,10 @@
 # ASCII Wallpapers for Antigravity v2 (PocketStudio ASCII Animals Edition)
 
-Live, animated backgrounds for the [Antigravity](https://antigravity.google) desktop app, drawn entirely in text characters. **64 themes** (including all **7 interactive PocketStudio ASCII Animals** in both Ink dark & Paper light modes with Liquid Glass UI), a searchable sidebar picker, and nothing leaves your machine.
+Live, animated backgrounds for the [Antigravity](https://antigravity.google) desktop app, drawn entirely in text characters. **66 themes** (including all **7 interactive PocketStudio ASCII Animals** + **ASCII Sharks** in both Ink dark & Paper light modes with Liquid Glass UI), a searchable sidebar picker, and nothing leaves your machine.
 
 - Base mod: [erlttt0/antigravity-ascii-wallpapers](https://github.com/erlttt0/antigravity-ascii-wallpapers)
 - Interactive ASCII Animals engine: [DesignerStephen1/ascii-animals](https://github.com/DesignerStephen1/ascii-animals) ([pocketstudio.design/ascii-animals-app](https://www.pocketstudio.design/ascii-animals-app))
+- Interactive ASCII Sharks engine: [stackedlol/ascii-sharks](https://github.com/stackedlol/ascii-sharks)
 
 ![Jellyfish theme with the picker open](assets/picker.jpg)
 
@@ -34,8 +35,8 @@ Just paste this repo URL to your AI coding assistant (Antigravity, Claude Code, 
 
 ## Features
 
-- **64 live themes**: 29 light and 35 dark.
-  - **PocketStudio ASCII Animals (14 interactive themes with Liquid Glass composer & sidebar)**: Koi Ink, Koi Paper, Butterfly Ink, Butterfly Paper, Jellyfish Ink, Jellyfish Paper, Dragonfly Ink, Dragonfly Paper, Frog Ink, Frog Paper, Crane Ink, Crane Paper, Crab Ink, Crab Paper.
+- **66 live themes**: 30 light and 36 dark.
+  - **PocketStudio ASCII Animals & ASCII Sharks (16 interactive themes with Liquid Glass composer & sidebar)**: Koi Ink, Koi Paper, Butterfly Ink, Butterfly Paper, Jellyfish Ink, Jellyfish Paper, Dragonfly Ink, Dragonfly Paper, Frog Ink, Frog Paper, Crane Ink, Crane Paper, Crab Ink, Crab Paper, Shark Ink, Shark Paper.
   - **Original ASCII Scenes (50 themes)**: Cloud Drift, Aurora, Honu Lagoon, Koi Pond, Jellyfish, Paper Boats, Sakura, Fireflies, Moonlit, Ember Dunes, Night Rain, Snowfall, Sky Lanterns, Windy Meadow, Spiral Galaxy, Bamboo Grove, Digital Rain, Morning Tide, Autumn Leaves, Alpine Dawn, Retro Sunset, Lava Lamp, Starry Catnap, Supercell, Black Smokers, Candlelight, Neon Alley, Black Hole, Volcano, Swirling Night, Radar Scope, Ice Giant, Kelp Forest, Signal Glitch, Peacock Feathers, Blueprint, Stained Glass, Ink Wash, Ice Cave, Hot Air Balloons, Coral Reef, Pop Art, Paper Cranes, Matcha, Desert Oasis, Lavender Fields, Windmills, Island Palms, Moire and Zen Garden.
 - **Click-to-interact**: On PocketStudio animal themes, click open background areas to drop food pellets for Koi (they swim over and eat them) or startle Frogs, Crabs, Butterflies, Dragonflies, and Jellyfish with water/air ripples.
 - **Sidebar picker**: themes open in a panel docked to the right, with live previews, names, search, a Light/Dark filter and Shuffle. Arrow keys move through the grid.
